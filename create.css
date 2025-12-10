@@ -1,0 +1,390 @@
+/* Reset & base */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body {
+  margin:0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg,#062b6f 0%, #0b66ff 100%);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page system */
+.page {
+    position: fixed;           /* FULL SCREEN LAYER */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg,#062b6f 0%, #0b66ff 100%);
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    z-index: 99;  /* Top layer */
+}
+
+/* Common containers */
+.center-card {
+  width:100%;
+  max-width:420px;
+  margin:0 auto;
+  text-align:center;
+  padding:26px;
+  border-radius:20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* top-bar and navigation */
+.top-bar {
+  width:100%;
+  max-width:420px;
+  margin:0 auto 12px auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#fff;
+}
+/* Global page back arrow (TOP-LEFT like screenshot) */
+.top-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 42px;
+    cursor: pointer;
+    z-index: 1000;
+}
+.top-right { font-size:15px; position: absolute; }
+
+/* Logo / Robot */
+.robot { width:160px; display:block; margin:6px auto 14px; }
+.logo { font-size:36px; margin:6px 0; line-height:0.9; font-weight:700; letter-spacing:1px; }
+.logo span { font-weight:400; font-size:18px; opacity:0.9; display:block; margin-top:6px; }
+
+/* Text */
+.subtitle { color: rgba(255,255,255,0.9); margin-top:0; margin-bottom:18px; }
+.muted { color: rgba(255,255,255,0.75); font-size:14px; margin-bottom:10px; }
+.small { font-size:13px; color:rgba(255,255,255,0.85); }
+
+/* Buttons */
+.btn {
+  width:100%;
+  display:inline-block;
+  padding:14px 18px;
+  border-radius:40px;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+  background:#0066ff;
+  color:#fff;
+  font-size:16px;
+  margin-top:12px;
+}
+.btn.small { width:auto; padding:8px 12px; border-radius:14px; font-size:13px; }
+.btn.primary { background: #00a2ff; }
+.btn.secondary { background: rgba(255,255,255,0.12); color:#fff; }
+
+/* Plain link */
+.link { background: transparent; border: 2px solid rgba(255,255,255,0.12); padding:12px 20px; border-radius:32px; color:#fff; cursor:pointer; }
+
+/* Cards / choices */
+.choice-row { display:flex; gap:12px; justify-content:center; margin-top:16px; }
+.card.choice { width:48%; padding:16px; border-radius:14px; color:#fff; cursor:pointer; box-shadow: inset 0 -6px 30px rgba(0,0,0,0.1); }
+.card.choice.host { background: linear-gradient(90deg,#ffb100,#ff8c00); }
+.card.choice.join { background: linear-gradient(90deg,#00d62f,#00b322); }
+
+/* Forms */
+label { display:block; margin:10px 0 6px; font-weight:600; font-size:14px; color:rgba(255,255,255,0.95); text-align:left; }
+input[type="text"], input[type="password"], select, input[type="number"] {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  font-size:15px;
+  background: rgba(255,255,255,0.06);
+  color:#fff;
+  margin-bottom:8px;
+}
+
+/* password wrapper */
+.password-wrapper { display:flex; gap:8px; align-items:center; }
+.eye { background:rgba(255,255,255,0.03); border-radius:10px; padding:8px; cursor:pointer; }
+
+/* host code row */
+.code-row { display:flex; gap:8px; align-items:center; }
+.code-row input { flex:1; }
+
+/* board / player list */
+.board { width:100%; margin-top:12px; background:rgba(255,255,255,0.06); padding:14px; border-radius:18px; text-align:left; }
+.tabs { display:flex; gap:8px; margin-bottom:12px; }
+.tab { padding:8px 14px; border-radius:20px; background:transparent; color:#fff; cursor:pointer; }
+.tab.active { background:#fff; color:#0066ff; font-weight:700; }
+.player-list { display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+.player-item { display:flex; align-items:center; gap:12px; padding:10px; background: rgba(255,255,255,0.03); border-radius:10px; }
+.player-item .avatar { width:44px; height:44px; border-radius:50%; background:#fff; color:#000; display:flex; align-items:center; justify-content:center; font-weight:700; }
+
+/* arcade rounds */
+.rounds { display:flex; gap:8px; justify-content:center; margin-top:14px; }
+.round-btn { padding:14px 18px; border-radius:14px; border:none; font-weight:800; width:120px; cursor:pointer; }
+.r1 { background:#2979ff; }
+.r2 { background:#06c200; }
+.r3 { background:#ff4f6d; }
+
+/* countdown */
+.countdown .big-number { font-size:96px; font-weight:800; margin:6px 0; color:#fff; }
+.countdown { padding:40px 20px; }
+
+/* quiz */
+.question-wrap { padding:20px; margin-top:10px; }
+.question { font-size:20px; margin-bottom:12px; color:#fff; font-weight:700; }
+.answers { display:flex; flex-direction:column; gap:10px; margin-top:6px; }
+.option { padding:14px 16px; border-radius:32px; border:none; font-weight:700; font-size:16px; cursor:pointer; color:#fff; }
+.option.blue { background:#2979ff; }
+.option.correct { background:#00c853 !important; color:#fff; }
+.option.wrong { background:#c62828 !important; color:#fff; }
+.option:disabled { opacity:0.9; cursor:default; }
+
+/* timer circle area */
+.timer-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-circle svg {
+    width: 70px;
+    height: 70px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+}
+
+.time-number {
+    position: absolute;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+}
+
+/* result */
+.result-card { text-align:center; }
+.achievement-stats { display:flex; gap:12px; justify-content:center; margin:10px 0; }
+.stat { background: rgba(255,255,255,0.06); padding:12px 18px; border-radius:12px; width:28%; }
+.stat-value { font-weight:800; font-size:20px; }
+.stat-label { font-size:12px; color:rgba(255,255,255,0.75); }
+
+/* leaderboard */
+.leaderboard-list { display:flex; flex-direction:column; gap:10px; margin-top:12px; text-align:left; }
+.leaderline { display:flex; justify-content:space-between; padding:10px; border-radius:8px; background:rgba(255,255,255,0.03); color:#fff; }
+
+/* small helpers */
+.hide { display:none; }
+.actions { margin-top:14px; display:flex; gap:8px; justify-content:center; }
+.actions.vertical { flex-direction:column; }
+
+/* responsive */
+@media (max-width:420px){
+  .logo { font-size:32px; }
+  .robot { width:140px; }
+}
+/* QUIZ PAGE REWORK — Center layout + top controls */
+#quiz {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Top bar (Arrow + Timer + Q Index) */
+.quiz-top {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* Back Arrow */
+.quiz-top .top-left {
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* Timer area stays centered */
+.timer-area {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Question index (1/10) moves to the right */
+#qIndex {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-left: auto;
+}
+
+/* Centered question card */
+.question-wrap {
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    margin-top: 50px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    border-radius: 22px;
+    box-shadow: 0px 14px 40px rgba(0,0,0,0.35);
+}
+
+/* Center the question text */
+.question {
+    font-size: 24px;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Options stacked neatly */
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Option button styling */
+.option {
+    border-radius: 35px;
+    padding: 16px;
+    font-size: 17px;
+}
+
+/* Skip button under options */
+.actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ================================
+   HOST LOBBY HEADER REWORK
+   ================================ */
+
+/* Wrapper for lobby header */
+.host-header {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+/* Lobby Code Text — centered & larger */
+.lobby-code {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+/* Start Button — centered under lobby code */
+.start-center-btn {
+    background: #0066ff;
+    color: white;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+}
+.start-center-btn:hover {
+    transform: scale(1.06);
+    transition: 0.15s ease;
+}
+
+/* ================================
+   HOST LOBBY TOP CENTER HEADER
+   ================================ */
+
+.host-header {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.lobby-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.lobby-code {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 16px;
+}
+
+/* Center Start Button */
+.start-center-btn {
+  padding: 12px 28px;
+  background: #0066ff;
+  border: none;
+  color: white;
+  border-radius: 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+.start-center-btn:hover {
+  transform: scale(1.06);
+  transition: 0.2s ease;
+}
+/* ============================================
+   GLOBAL BOLD TEXT — All text bold by default
+   ============================================ */
+
+body, 
+button, 
+input, 
+select, 
+label, 
+p, 
+span, 
+small, 
+div, 
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700 !important;
+}
+
+/* Slightly softer for small/muted text */
+.muted, 
+.small, 
+.lobby-code {
+    font-weight: 600 !important;
+}
